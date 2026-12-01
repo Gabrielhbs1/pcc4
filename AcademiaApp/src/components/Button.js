@@ -3,7 +3,8 @@ import { TouchableOpacity, Text, StyleSheet, ActivityIndicator } from 'react-nat
 import { colors } from '../theme/colors';
 
 export default function Button({ title, onPress, loading, variant = 'primary' }) {
-  const bgColor = variant === 'primary' ? colors.primary : colors.secondary;
+  const bgColor = variant === 'primary' ? colors.primary : colors.surface;
+  const textColor = variant === 'primary' ? colors.white : colors.text;
 
   return (
     <TouchableOpacity 
@@ -14,7 +15,7 @@ export default function Button({ title, onPress, loading, variant = 'primary' })
       {loading ? (
         <ActivityIndicator color={colors.white} />
       ) : (
-        <Text style={styles.text}>{title}</Text>
+        <Text style={[styles.text, { color: textColor }]}>{title.toUpperCase()}</Text>
       )}
     </TouchableOpacity>
   );
@@ -22,14 +23,14 @@ export default function Button({ title, onPress, loading, variant = 'primary' })
 
 const styles = StyleSheet.create({
   button: {
-    padding: 15,
-    borderRadius: 8,
+    padding: 18,
+    borderRadius: 12,
     alignItems: 'center',
-    marginVertical: 8,
+    marginVertical: 10,
   },
   text: {
-    color: colors.white,
     fontSize: 16,
-    fontWeight: 'bold',
+    fontWeight: '900',
+    letterSpacing: 1,
   },
 });

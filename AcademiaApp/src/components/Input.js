@@ -5,7 +5,7 @@ import { colors } from '../theme/colors';
 export default function Input({ label, ...props }) {
   return (
     <View style={styles.container}>
-      {label && <Text style={styles.label}>{label}</Text>}
+      {label && <Text style={styles.label}>{label.toUpperCase()}</Text>}
       <TextInput 
         style={styles.input} 
         placeholderTextColor={colors.textLight}
@@ -16,15 +16,15 @@ export default function Input({ label, ...props }) {
 }
 
 const styles = StyleSheet.create({
-  container: { marginBottom: 15 },
-  label: { color: colors.text, fontWeight: '600', marginBottom: 5 },
+  container: { marginBottom: 20 },
+  label: { color: colors.textLight, fontSize: 12, fontWeight: 'bold', letterSpacing: 1, marginBottom: 8 },
   input: {
-    backgroundColor: colors.white,
-    borderWidth: 1,
-    borderColor: '#DDD',
-    borderRadius: 8,
-    padding: 12,
+    backgroundColor: colors.surface,
+    borderRadius: 12,
+    padding: 16,
     fontSize: 16,
     color: colors.text,
+    borderWidth: 1,
+    borderColor: colors.border,
   },
 });
