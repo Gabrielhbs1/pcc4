@@ -1,39 +1,44 @@
 import React, { useState, useContext } from 'react';
-import { View, Text, StyleSheet, KeyboardAvoidingView, Platform } from 'react-native';
+import { View, Text, StyleSheet, KeyboardAvoidingView, Platform, Alert } from 'react-native';
 import { AuthContext } from '../contexts/AuthContext';
+import api from '../services/api';
 import Input from '../components/Input';
 import Button from '../components/Button';
 import { colors } from '../theme/colors';
 
-export default function LoginScreen({ navigation }) {
+export default function LoginScreen() {
   const [email, setEmail] = useState('');
   const [senha, setSenha] = useState('');
   const [loading, setLoading] = useState(false);
   const { signIn } = useContext(AuthContext);
 
   async function handleLogin() {
-     async function handleLogin() {
-    if (!email || !senha) return alert('Preencha todos os campos');
+    if (!email || !senha) return Alert.alert('Aviso', 'Preencha todos os campos');
     
     setLoading(true);
+    try {
+      // Como o backend não tem rota de login, vamos buscar nas listas
+      const [resProf, resAluno] = await Promise.all([
+        api.get('/Professor/GetProfessores'),
+        api.get('/Alunos/GetAlunos')
+      ]);
 
-    // SIMULAÇÃO PARA ENTRAR NO APP SEM O SERVIDOR:
-    setTimeout(async () => {
-      // Pega o AuthContext para forçar o estado
-      const { signIn } = useContext(AuthContext); 
-      
-      // Simula a resposta do servidor
-      await new Promise(resolve => setTimeout(resolve, 500)); 
+      const professor = resProf.data.find(p => p.email === email);
+      const aluno = resAluno.data.find(a => a.email === email);
 
-      // Aqui a gente "engana" o app chamando o signIn do backend falso
-      // Como o AuthContext está configurado, ele vai tentar salvar no AsyncStorage.
-      // Mas para não dar erro, vamos forçar a navegação no AuthProvider.
-      
-      // O JEITO MAIS FÁCIL: Modificar o AuthContext direto.
+      if (professor) {
+        await signIn({ id: professor.idProfessor, nome: professor.nome, tipo: 'professor', email: professor.email });
+      } else if (aluno) {
+        await signIn({ id: aluno.idAluno, nome: aluno.nome, tipo: 'aluno', email: aluno.email });
+      } else {
+        Alert.alert('Erro', 'Usuário não encontrado no sistema.');
+      }
+    } catch (error) {
+      Alert.alert('Erro de Conexão', 'O servidor C# está rodando? Verifique o IP no api.js');
+      console.log(error);
+    } finally {
       setLoading(false);
-      alert('Simulação: Login efetuado! Vá no AuthContext.js e force o user.');
-    }, 1000);
-  }
+    }
   }
 
   return (

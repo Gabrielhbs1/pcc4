@@ -7,11 +7,11 @@ export default function CardAluno({ aluno, onVerFicha, onVerEvolucao }) {
     <View style={styles.card}>
       <View style={styles.infoContainer}>
         <View style={styles.avatar}>
-          <Text style={styles.avatarText}>{aluno.Nome.charAt(0).toUpperCase()}</Text>
+          <Text style={styles.avatarText}>{aluno.nome ? aluno.nome.charAt(0).toUpperCase() : 'A'}</Text>
         </View>
         <View style={{ flex: 1 }}>
-          <Text style={styles.nome} numberOfLines={1}>{aluno.Nome}</Text>
-          <Text style={styles.objetivo} numberOfLines={1}>{aluno.Objetivo || 'Sem objetivo'}</Text>
+          <Text style={styles.nome} numberOfLines={1}>{aluno.nome}</Text>
+          <Text style={styles.objetivo} numberOfLines={1}>{aluno.objetivo || 'Sem objetivo'}</Text>
         </View>
       </View>
 

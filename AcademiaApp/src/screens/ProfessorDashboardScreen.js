@@ -16,24 +16,10 @@ export default function ProfessorDashboardScreen({ navigation }) {
 
   async function loadAlunos() {
     try {
-      const response = await api.get('/alunos');
+      const response = await api.get('/Alunos/GetAlunos');
       setAlunos(response.data);
     } catch (error) {
       Alert.alert('Erro', 'Não foi possível carregar os alunos.');
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  async function abrirFicha(aluno) {
-    try {
-      setLoading(true);
-      const response = await api.post('/treinos/buscar-ou-criar', {
-        IdAluno: aluno.IdAluno, IdProfessor: user.id, Nome: `Treino - ${aluno.Nome}`
-      });
-      navigation.navigate('FichaTreino', { alunoId: aluno.IdAluno, nome: aluno.Nome, idTreino: response.data.IdTreino });
-    } catch (error) {
-      Alert.alert('Erro', 'Erro ao buscar a ficha.');
     } finally {
       setLoading(false);
     }
@@ -56,11 +42,15 @@ export default function ProfessorDashboardScreen({ navigation }) {
       ) : (
         <FlatList
           data={alunos}
-          keyExtractor={(item) => String(item.IdAluno)}
-          contentContainerStyle={{ padding: 20 }}
+          keyExtractor={(item) => String(item.idAluno)}
+          contentContainerStyle={{ padding: 24 }}
           ListEmptyComponent={<Text style={styles.empty}>Nenhum aluno cadastrado.</Text>}
           renderItem={({ item }) => (
-            <CardAluno aluno={item} onVerFicha={() => abrirFicha(item)} onVerEvolucao={() => navigation.navigate('Evolucao', { alunoId: item.IdAluno, nome: item.Nome })} />
+            <CardAluno 
+              aluno={item} 
+              onVerFicha={() => navigation.navigate('FichaAluno', { alunoId: item.idAluno, nome: item.nome })} 
+              onVerEvolucao={() => navigation.navigate('Evolucao', { alunoId: item.idAluno, nome: item.nome })} 
+            />
           )}
         />
       )}
