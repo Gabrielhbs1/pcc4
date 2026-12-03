@@ -12,34 +12,25 @@ export default function LoginScreen() {
   const [loading, setLoading] = useState(false);
   const { signIn } = useContext(AuthContext);
 
-  async function handleLogin() {
-    if (!email || !senha) return Alert.alert('Aviso', 'Preencha todos os campos');
-    
-    setLoading(true);
-    try {
-      // Como o backend não tem rota de login, vamos buscar nas listas
-      const [resProf, resAluno] = await Promise.all([
-        api.get('/Professor/GetProfessores'),
-        api.get('/Alunos/GetAlunos')
-      ]);
+  
+async function handleLogin() {
+  setLoading(true);
 
-      const professor = resProf.data.find(p => p.email === email);
-      const aluno = resAluno.data.find(a => a.email === email);
-
-      if (professor) {
-        await signIn({ id: professor.idProfessor, nome: professor.nome, tipo: 'professor', email: professor.email });
-      } else if (aluno) {
-        await signIn({ id: aluno.idAluno, nome: aluno.nome, tipo: 'aluno', email: aluno.email });
-      } else {
-        Alert.alert('Erro', 'Usuário não encontrado no sistema.');
-      }
-    } catch (error) {
-      Alert.alert('Erro de Conexão', 'O servidor C# está rodando? Verifique o IP no api.js');
-      console.log(error);
-    } finally {
-      setLoading(false);
-    }
+  try {
+    await signIn({
+      id: 1,
+      nome: 'Professor Demonstração',
+      tipo: 'professor',
+      email: 'professor@evolve.com'
+    });
+  } catch (error) {
+    Alert.alert('Erro', 'Não foi possível acessar o painel.');
+    console.log(error);
+  } finally {
+    setLoading(false);
   }
+}
+
 
   return (
     <KeyboardAvoidingView style={styles.container} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>

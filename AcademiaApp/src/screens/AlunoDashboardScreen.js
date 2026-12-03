@@ -32,11 +32,19 @@ export default function AlunoDashboardScreen({ navigation }) {
         <Text style={styles.sectionTitle}>ACESSO RÁPIDO</Text>
         
         <View style={styles.grid}>
-          <TouchableOpacity style={styles.shortcutCard} onPress={() => navigation.navigate('FichaAluno')}>
+          {/* Corrigido de 'FichaAluno' para 'FichaTreino' e passando o ID do usuário logado */}
+          <TouchableOpacity 
+            style={styles.shortcutCard} 
+            onPress={() => navigation.navigate('FichaTreino', { alunoId: user?.idAluno || user?.id, nome: user?.nome })}
+          >
             <Text style={styles.shortcutIcon}>📋</Text>
             <Text style={styles.shortcutText}>MINHA FICHA</Text>
           </TouchableOpacity>
-          <TouchableOpacity style={styles.shortcutCard} onPress={() => navigation.navigate('Evolucao')}>
+          
+          <TouchableOpacity 
+            style={styles.shortcutCard} 
+            onPress={() => navigation.navigate('Evolucao', { alunoId: user?.idAluno || user?.id, nome: user?.nome })}
+          >
             <Text style={styles.shortcutIcon}>📈</Text>
             <Text style={styles.shortcutText}>EVOLUÇÃO</Text>
           </TouchableOpacity>

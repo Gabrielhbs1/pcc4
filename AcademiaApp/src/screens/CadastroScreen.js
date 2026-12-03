@@ -28,11 +28,16 @@ export default function CadastroScreen({ navigation }) {
       Alert.alert('Sucesso', 'Aluno cadastrado!');
       navigation.goBack();
     } catch (error) {
-      Alert.alert('Erro', 'Erro ao cadastrar aluno.');
-      console.log(error.response?.data);
-    } finally {
-      setLoading(false);
-    }
+  console.log('ERRO COMPLETO:', error);
+  console.log('STATUS:', error.response?.status);
+  console.log('RESPOSTA DO C#:', error.response?.data);
+  console.log('MENSAGEM:', error.message);
+
+  Alert.alert(
+    'Erro ao cadastrar',
+    JSON.stringify(error.response?.data || error.message)
+  );
+}
   }
 
   return (

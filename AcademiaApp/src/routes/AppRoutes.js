@@ -9,6 +9,8 @@ import CadastroScreen from '../screens/CadastroScreen';
 import ProfessorDashboardScreen from '../screens/ProfessorDashboardScreen';
 import AlunoDashboardScreen from '../screens/AlunoDashboardScreen';
 import FichaTreinoScreen from '../screens/FichaTreinoScreen';
+import EvolucaoScreen from '../screens/EvolucaoScreen';
+import CriarTreinoScreen from '../screens/CriarTreinoScreen'; // TEM QUE ESTAR AQUI
 import { colors } from '../theme/colors';
 
 const Stack = createNativeStackNavigator();
@@ -28,22 +30,21 @@ export default function AppRoutes() {
     <NavigationContainer>
       <Stack.Navigator screenOptions={{ headerShown: false }}>
         {!signed ? (
-          // Rotas Públicas (Não logado)
-          <>
-            <Stack.Screen name="Login" component={LoginScreen} />
-          </>
+          <Stack.Screen name="Login" component={LoginScreen} />
         ) : user?.tipo === 'professor' ? (
-          // Rotas do Professor
           <>
             <Stack.Screen name="ProfessorDashboard" component={ProfessorDashboardScreen} />
             <Stack.Screen name="Cadastro" component={CadastroScreen} />
             <Stack.Screen name="FichaTreino" component={FichaTreinoScreen} />
+            <Stack.Screen name="Evolucao" component={EvolucaoScreen} />
+            {/* ESSA LINHA É A CHAVE DE TUDO */}
+            <Stack.Screen name="CriarTreino" component={CriarTreinoScreen} /> 
           </>
         ) : (
-          // Rotas do Aluno
           <>
             <Stack.Screen name="AlunoDashboard" component={AlunoDashboardScreen} />
-            {/* Aqui entrarão telas de evolução, ficha do aluno, etc */}
+            <Stack.Screen name="FichaTreino" component={FichaTreinoScreen} />
+            <Stack.Screen name="Evolucao" component={EvolucaoScreen} />
           </>
         )}
       </Stack.Navigator>
