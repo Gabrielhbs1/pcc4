@@ -1,7 +1,6 @@
 import React, { useState, useContext } from 'react';
 import { View, Text, StyleSheet, KeyboardAvoidingView, Platform, Alert } from 'react-native';
 import { AuthContext } from '../contexts/AuthContext';
-import api from '../services/api';
 import Input from '../components/Input';
 import Button from '../components/Button';
 import { colors } from '../theme/colors';
@@ -12,25 +11,23 @@ export default function LoginScreen() {
   const [loading, setLoading] = useState(false);
   const { signIn } = useContext(AuthContext);
 
-  
-async function handleLogin() {
-  setLoading(true);
-
-  try {
-    await signIn({
-      id: 1,
-      nome: 'Professor Demonstração',
-      tipo: 'professor',
-      email: 'professor@evolve.com'
-    });
-  } catch (error) {
-    Alert.alert('Erro', 'Não foi possível acessar o painel.');
-    console.log(error);
-  } finally {
-    setLoading(false);
+  async function handleLogin() {
+    setLoading(true);
+    try {
+      // Simulando a entrada de um Professor
+      await signIn({
+        id: 1,
+        nome: 'Professor Demonstração',
+        tipo: 'professor', // Isso garante que o AppRoutes mande pro painel do professor
+        email: 'professor@evolve.com'
+      });
+    } catch (error) {
+      Alert.alert('Erro', 'Não foi possível acessar o painel.');
+      console.log(error);
+    } finally {
+      setLoading(false);
+    }
   }
-}
-
 
   return (
     <KeyboardAvoidingView style={styles.container} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>

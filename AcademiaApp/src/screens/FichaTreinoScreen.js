@@ -8,7 +8,6 @@ import { AuthContext } from '../contexts/AuthContext';
 const DIAS_SEMANA = ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado', 'Domingo'];
 
 export default function FichaTreinoScreen({ route, navigation }) {
-  // Tenta pegar o alunoId de todas as formas possíveis
   const alunoId = route.params?.alunoId || route.params?.idAluno || route.params?.id;
   const nome = route.params?.nome || 'Aluno';
   
@@ -34,7 +33,7 @@ export default function FichaTreinoScreen({ route, navigation }) {
     if (alunoId) {
       loadFicha();
     } else {
-      Alert.alert("Erro", "ID do aluno não foi recebido.");
+      setLoading(false);
     }
     loadExercicios();
   }, [alunoId]);
@@ -60,20 +59,13 @@ export default function FichaTreinoScreen({ route, navigation }) {
     }
   }
 
-  const treinosDoDia = treinos.filter(t => t.nome.toLowerCase().includes(diaSelecionado.toLowerCase()));
+  const treinosDoDia = treinos.filter(t => t.nome && t.nome.toLowerCase().includes(diaSelecionado.toLowerCase()));
 
   async function handleCriarTreino() {
     if (!nomeTreino) return Alert.alert('Aviso', 'Dê um nome ao treino.');
     
     const nomeCompletoTreino = `${diaSelecionado} - ${nomeTreino}`;
     const idProfessor = user?.idProfessor || user?.id || user?.IdProfessor || user?.idUsuario;
-
-    // LOG PARA DEBUGAR NO TERMINAL
-    console.log("ENVIANDO PARA O BACKEND:", {
-      IdAluno: alunoId,
-      IdProfessor: idProfessor,
-      Nome: nomeCompletoTreino
-    });
 
     if (!alunoId) {
        return Alert.alert('Erro Crítico', 'O ID do aluno está vazio. Volte e clique na ficha novamente.');
@@ -85,8 +77,8 @@ export default function FichaTreinoScreen({ route, navigation }) {
 
     try {
       const response = await api.post('/Treinos/CriarTreino', {
-        IdAluno: Number(alunoId), // Força ser um número
-        IdProfessor: Number(idProfessor), // Força ser um número
+        IdAluno: Number(alunoId),
+        IdProfessor: Number(idProfessor),
         Nome: nomeCompletoTreino
       });
       setTreinoIdAtual(response.data.idTreino);
@@ -152,10 +144,21 @@ export default function FichaTreinoScreen({ route, navigation }) {
     }
   }
 
+  // FUNÇÃO DE VOLTAR CORRIGIDA E À PROVA DE FALHAS
+  const handleVoltar = () => {
+    // O reset limpa a pilha de navegação e força a ida para a tela principal
+    // Isso impede o erro "GO_BACK was not handled" porque não tenta "voltar", ele recomeça a navegação
+    navigation.reset({
+      index: 0,
+      routes: [{ name: isProfessor ? 'ProfessorDashboard' : 'AlunoDashboard' }],
+    });
+  };
+
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <TouchableOpacity onPress={() => navigation.goBack()} style={{ marginBottom: 10 }}>
+        {/* Botão de voltar chamando a função segura */}
+        <TouchableOpacity onPress={handleVoltar} style={{ marginBottom: 10 }}>
           <Text style={{ color: colors.primary, fontWeight: 'bold' }}>{"< VOLTAR"}</Text>
         </TouchableOpacity>
         <Text style={styles.headerSubtitle}>FICHA DE TREINO</Text>
